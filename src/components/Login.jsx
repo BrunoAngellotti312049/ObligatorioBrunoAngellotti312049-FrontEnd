@@ -2,32 +2,28 @@ import { Link } from 'react-router-dom';
 import Cabezal from './Cabezal.jsx';
 import MensajeError from './MensajeError.jsx';
 import '../css/Login.css';
-import { useRef } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { loginExitoso, loginFallido } from '../features/login/loginSlice.js';
 import { login } from '../api.js';
 
 export default function Login() {
   const inputUser = useRef(null);
   const inputPass = useRef(null);
-  const dispatch = useDispatch();
   const navigate = useNavigate();
-  const error = useSelector((state) => state.login.error);
+  const [error, setError] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!inputUser.current.value || !inputPass.current.value) {
-      dispatch(loginFallido({ mensaje: 'Debes completar todos los campos' }));
+      setError('Debes completar todos los campos');
       return;
     }
     login(inputUser.current.value, inputPass.current.value).then((data) => {
       if (data.codigo === 200) {
         localStorage.setItem('token', data.token);
-        dispatch(loginExitoso(data));
         navigate('/dashboard');
       } else {
-        dispatch(loginFallido(data));
+        setError(data.mensaje);
       }
     });
   };

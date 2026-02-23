@@ -1,7 +1,7 @@
 import { useSelector, useDispatch } from 'react-redux';
 import { useRef, useState } from 'react';
-import { agregarPelicula, obtenerPeliculas } from '../api.js';
-import { cargarMovies } from '../features/movies/moviesSlice.js';
+import { agregarPelicula } from '../api.js';
+import { agregarMovie } from '../features/movies/moviesSlice.js';
 import MensajeError from './MensajeError.jsx';
 
 export default function FormularioPelicula() {
@@ -33,15 +33,16 @@ export default function FormularioPelicula() {
         inputReleaseDate.current.value
       ).then((data) => {
         if (data.codigo === 200) {
-          obtenerPeliculas(token).then((refetch) => {
-            if (refetch.codigo === 200) {
-              dispatch(cargarMovies(refetch.peliculas));
-              setError(null);
-              inputName.current.value = '';
-              inputReleaseDate.current.value = '';
-              selectCategory.current.value = '';
-            }
-          });
+          dispatch(agregarMovie({
+            id: data.id,
+            nombre: inputName.current.value,
+            idCategoria: Number(selectCategory.current.value),
+            fechaEstreno: inputReleaseDate.current.value,
+          }));
+          setError(null);
+          inputName.current.value = '';
+          inputReleaseDate.current.value = '';
+          selectCategory.current.value = '';
         }
       });
     }

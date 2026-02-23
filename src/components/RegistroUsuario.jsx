@@ -3,18 +3,15 @@ import Cabezal from './Cabezal.jsx';
 import MensajeError from './MensajeError.jsx';
 import '../css/RegistroUsuario.css';
 import { useRef, useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { obtenerPaises, registro } from '../api.js';
-import { loginExitoso, loginFallido } from '../features/login/loginSlice.js';
 
 export default function RegistroUsuario() {
   const inputUser = useRef(null);
   const inputPass = useRef(null);
   const selectCountry = useRef(null);
-  const dispatch = useDispatch();
   const navigate = useNavigate();
-  const error = useSelector((state) => state.login.error);
+  const [error, setError] = useState(null);
   const [paises, setPaises] = useState([]);
 
   useEffect(() => {
@@ -30,7 +27,7 @@ export default function RegistroUsuario() {
       !inputPass.current.value ||
       !selectCountry.current.value
     ) {
-      dispatch(loginFallido({ mensaje: 'Debes completar todos los campos' }));
+      setError('Debes completar todos los campos');
       return;
     }
     registro(
@@ -40,10 +37,9 @@ export default function RegistroUsuario() {
     ).then((data) => {
       if (data.codigo === 200) {
         localStorage.setItem('token', data.token);
-        dispatch(loginExitoso(data));
         navigate('/dashboard');
       } else {
-        dispatch(loginFallido(data));
+        setError(data.mensaje);
       }
     });
   };

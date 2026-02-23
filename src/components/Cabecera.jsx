@@ -1,13 +1,9 @@
-import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { logout } from '../features/login/loginSlice.js';
 
 export default function Cabecera() {
-  const dispatch = useDispatch();
   const navigate = useNavigate();
   const handleLogout = () => {
     localStorage.removeItem('token');
-    dispatch(logout());
     navigate('/login');
   };
 
