@@ -103,12 +103,12 @@ body {
 
 /* ── Main content ────────────────────────────────────────────────────── */
 .main {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 36px 28px 64px;
+  padding: 48px 36px 80px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 28px;
   animation: fadeUp .35s ease both;
 }
 
@@ -118,7 +118,7 @@ body {
   border-radius: var(--radius);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
-  padding: 26px 28px;
+  padding: 32px;
 }
 
 .section-title {
@@ -126,29 +126,41 @@ body {
   font-size: 15px;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 18px;
+  margin-bottom: 24px;
   letter-spacing: -0.1px;
 }
 
-/* ── Top row ─────────────────────────────────────────────────────────── */
-.top-row {
+/* ── 3-column dashboard grid ─────────────────────────────────────────── */
+.dashboard-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 20px;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 28px;
   align-items: start;
+}
+
+.col-left,
+.col-middle,
+.col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.col-middle .card {
+  height: 100%;
 }
 
 /* ── Add movie form ──────────────────────────────────────────────────── */
 .form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 7px;
 }
 
 .field label {
@@ -210,14 +222,16 @@ body {
 .reports-col {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  height: 100%;
+  gap: 20px;
 }
 
 .section-report {
   flex: 1;
   border-left: 3px solid var(--brand-light);
   transition: border-color .2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .section-report:hover { border-left-color: var(--brand); }
@@ -253,12 +267,28 @@ body {
   line-height: 1.3;
 }
 
-/* ── Movie list ──────────────────────────────────────────────────────── */
+/* ── Add movie form ── make the card fill its grid cell height ────────── */
+.section-add {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-add .form {
+  flex: 1;
+  justify-content: space-between;
+}
+
+/* ── Movie list card ─────────────────────────────────────────────────── */
+.section-list {
+  display: flex;
+  flex-direction: column;
+}
+
 .list-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .list-header .section-title { margin-bottom: 0; }
@@ -295,13 +325,23 @@ body {
   list-style: none;
   display: flex;
   flex-direction: column;
+  max-height: 420px;
+  overflow-y: auto;
+  /* subtle scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: #e5e7eb transparent;
 }
+
+.movie-list::-webkit-scrollbar { width: 5px; }
+.movie-list::-webkit-scrollbar-track { background: transparent; }
+.movie-list::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 99px; }
+.movie-list::-webkit-scrollbar-thumb:hover { background: #d1d5db; }
 
 .movie-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 8px;
+  padding: 13px 8px;
   border-radius: 10px;
   transition: background .12s;
 }
@@ -317,7 +357,7 @@ body {
 .movie-info {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .movie-emoji { font-size: 24px; line-height: 1; }
@@ -360,22 +400,29 @@ body {
   padding: 36px 0;
   color: var(--text-muted);
   font-size: 14px;
+  list-style: none;
 }
 
-/* ── Charts row ──────────────────────────────────────────────────────── */
-.charts-row {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 20px;
+.report-empty {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-style: italic;
+  padding: 8px 0;
 }
 
+/* ── Chart card ──────────────────────────────────────────────────────── */
 .section-chart {
   display: flex;
   flex-direction: column;
-  min-height: 280px;
 }
 
 .section-chart .section-title { margin-bottom: 12px; }
+
+.chart-container {
+  position: relative;
+  flex: 1;
+  min-height: 240px;
+}
 
 /* ── Error banner ────────────────────────────────────────────────────── */
 .error-banner {
@@ -386,4 +433,20 @@ body {
   padding: 10px 14px;
   font-size: 13px;
   margin-bottom: 4px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .main { padding: 20px 16px 48px; }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header { padding: 0 20px; }
+}
+
+@media (max-width: 480px) {
+  .filter-tabs { flex-wrap: wrap; }
+  .movie-list  { max-height: 320px; }
 }

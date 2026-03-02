@@ -43,15 +43,23 @@ export default function ListaPeliculas() {
       </div>
 
       <ul className="movie-list">
-        {peliculasFiltradas.map((pelicula) => (
-          <ItemPelicula
-            key={pelicula.id}
-            id={pelicula.id}
-            nombre={pelicula.nombre}
-            idCategoria={pelicula.idCategoria}
-            fechaEstreno={pelicula.fechaEstreno}
-          />
-        ))}
+        {peliculasFiltradas.length === 0 ? (
+          <li className="list-empty">
+            {peliculas.length === 0
+              ? 'Aún no agregaste películas.'
+              : 'No hay películas en ese período.'}
+          </li>
+        ) : (
+          peliculasFiltradas.map((pelicula) => (
+            <ItemPelicula
+              key={pelicula.id}
+              id={pelicula.id}
+              nombre={pelicula.nombre}
+              idCategoria={pelicula.idCategoria}
+              fechaEstreno={pelicula.fechaEstreno}
+            />
+          ))
+        )}
       </ul>
     </section>
   );

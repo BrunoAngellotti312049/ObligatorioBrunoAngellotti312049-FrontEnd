@@ -31,10 +31,24 @@ const GraficoDonut = () => {
     ],
   };
 
+  const options = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom' },
+    },
+  };
+
   return (
     <section className="card section-chart">
       <h2 className="section-title">Clasificación de audiencia</h2>
-      <Doughnut data={data} />
+      {total === 0 ? (
+        <p className="list-empty">Aún no hay películas.</p>
+      ) : (
+        <div className="chart-container">
+          <Doughnut data={data} options={options} />
+        </div>
+      )}
     </section>
   );
 };

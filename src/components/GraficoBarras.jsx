@@ -31,6 +31,7 @@ const GraficoBarras = () => {
 
   const options = {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: { display: false },
     },
@@ -48,7 +49,9 @@ const GraficoBarras = () => {
       {categoriasConPeliculas.length === 0 ? (
         <p className="list-empty">Aún no hay películas.</p>
       ) : (
-        <Bar data={data} options={options} />
+        <div className="chart-container">
+          <Bar data={data} options={options} />
+        </div>
       )}
     </section>
   );

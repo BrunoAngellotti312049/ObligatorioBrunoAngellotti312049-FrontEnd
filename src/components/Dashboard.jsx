@@ -52,33 +52,37 @@ export default function Dashboard() {
     <>
       <Cabecera />
       <main className="main">
-        <div className="top-row">
-          <FormularioPelicula />
-          <div className="reports-col">
-            <TarjetaReporte
-              titulo="Categoría favorita"
-              emoji={categoriaFavorita?.emoji}
-              etiqueta="Tu categoría más vista"
-              valor={categoriaFavorita?.nombre}
-            />
-            <TarjetaReporte
-              titulo="Tu estilo"
-              emoji={vibeEmoji}
-              etiqueta="Ratio comedia vs drama"
-              valor={
-                vibeEmoji === '😄'
-                  ? '¡Preferís las comedias!'
-                  : vibeEmoji === '😢'
-                    ? '¡Preferís los dramas!'
-                    : '¡Equilibrado!'
-              }
-            />
+        <div className="dashboard-grid">
+          <div className="col-left">
+            <FormularioPelicula />
+            <GraficoBarras />
           </div>
-        </div>
-        <ListaPeliculas />
-        <div className="charts-row">
-          <GraficoBarras />
-          <GraficoDonut />
+          <div className="col-middle">
+            <ListaPeliculas />
+          </div>
+          <div className="col-right">
+            <div className="reports-col">
+              <TarjetaReporte
+                titulo="Categoría favorita"
+                emoji={categoriaFavorita?.emoji}
+                etiqueta="Tu categoría más vista"
+                valor={categoriaFavorita?.nombre}
+              />
+              <TarjetaReporte
+                titulo="Tu estilo"
+                emoji={vibeEmoji}
+                etiqueta="Ratio comedia vs drama"
+                valor={
+                  vibeEmoji === '😄'
+                    ? '¡Preferís las comedias!'
+                    : vibeEmoji === '😢'
+                      ? '¡Preferís los dramas!'
+                      : '¡Equilibrado!'
+                }
+              />
+            </div>
+            <GraficoDonut />
+          </div>
         </div>
       </main>
     </>
