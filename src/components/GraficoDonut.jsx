@@ -1,36 +1,42 @@
-export default function GraficoDonut() {
+import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
+import { Doughnut } from 'react-chartjs-2';
+import { useSelector } from 'react-redux';
+
+ChartJS.register(ArcElement, Tooltip, Legend);
+
+const GraficoDonut = () => {
+  const peliculas = useSelector((state) => state.movies.movies);
+  const categorias = useSelector((state) => state.categories.categories);
+
+  const total = peliculas.length;
+
+  const mayores12 = peliculas.filter((p) => {
+    const cat = categorias.find((c) => c.id === p.idCategoria);
+    return cat && cat.edad_requerida > 0;
+  }).length;
+
+  const pct12 = total === 0 ? 0 : Math.round((mayores12 / total) * 100);
+  const pctGeneral = 100 - pct12;
+
+  const data = {
+    labels: ['Mayores de 12', 'Público general'],
+    datasets: [
+      {
+        label: '# de películas',
+        data: [pct12, pctGeneral],
+        backgroundColor: ['rgba(79, 70, 229, 0.2)', 'rgba(165, 180, 252, 0.2)'],
+        borderColor: ['rgba(79, 70, 229, 1)', 'rgba(165, 180, 252, 1)'],
+        borderWidth: 1,
+      },
+    ],
+  };
+
   return (
     <section className="card section-chart">
-      <h2 className="section-title">Audience Rating</h2>
-      <div className="donut-wrapper">
-        <div
-          className="donut"
-          style={{
-            background: 'conic-gradient(#4f46e5 0% 62%, #a5b4fc 62% 100%)',
-          }}
-        >
-          <div className="donut-hole">
-            <span className="donut-label">62%</span>
-            <span className="donut-sublabel">12+</span>
-          </div>
-        </div>
-        <ul className="donut-legend">
-          <li>
-            <span
-              className="legend-dot"
-              style={{ background: '#4f46e5' }}
-            ></span>{' '}
-            12+ rated (62%)
-          </li>
-          <li>
-            <span
-              className="legend-dot"
-              style={{ background: '#a5b4fc' }}
-            ></span>{' '}
-            General audience (38%)
-          </li>
-        </ul>
-      </div>
+      <h2 className="section-title">Clasificación de audiencia</h2>
+      <Doughnut data={data} />
     </section>
   );
-}
+};
+
+export default GraficoDonut;

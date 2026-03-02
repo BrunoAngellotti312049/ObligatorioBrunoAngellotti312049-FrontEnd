@@ -50,14 +50,14 @@ export default function FormularioPelicula() {
 
   return (
     <section className="card section-add">
-      <h2 className="section-title">Add a Movie</h2>
+      <h2 className="section-title">Agregar película</h2>
       <form className="form" noValidate onSubmit={handleSubmit}>
         {error ? <MensajeError mensaje={error} /> : null}
         <div className="field">
-          <label htmlFor="category">Category</label>
+          <label htmlFor="category">Categoría</label>
           <select ref={selectCategory} id="category" defaultValue="">
             <option value="" disabled>
-              Select a category
+              Seleccioná una categoría
             </option>
             {categorias.map((categoria) => (
               <option key={categoria.id} value={categoria.id}>
@@ -68,17 +68,17 @@ export default function FormularioPelicula() {
         </div>
 
         <div className="field">
-          <label htmlFor="movie-name">Movie name</label>
+          <label htmlFor="movie-name">Nombre de la película</label>
           <input
             ref={inputName}
             id="movie-name"
             type="text"
-            placeholder="e.g. Interstellar"
+            placeholder="Ej: Interstellar"
           />
         </div>
 
         <div className="field">
-          <label htmlFor="release-date">Release date</label>
+          <label htmlFor="release-date">Fecha de estreno</label>
           <input
             ref={inputReleaseDate}
             id="release-date"
@@ -88,7 +88,7 @@ export default function FormularioPelicula() {
         </div>
 
         <button type="submit" className="btn-primary">
-          Add movie
+          Agregar
         </button>
       </form>
     </section>

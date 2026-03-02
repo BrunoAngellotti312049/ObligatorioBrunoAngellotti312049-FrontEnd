@@ -19,25 +19,25 @@ export default function ListaPeliculas() {
   return (
     <section className="card section-list">
       <div className="list-header">
-        <h2 className="section-title">My Movies</h2>
+        <h2 className="section-title">Mis películas</h2>
         <div className="filter-tabs">
           <button
             className={filtro === 'all' ? 'filter-tab active' : 'filter-tab'}
             onClick={() => setFiltro('all')}
           >
-            All
+            Todas
           </button>
           <button
             className={filtro === 'lastMonth' ? 'filter-tab active' : 'filter-tab'}
             onClick={() => setFiltro('lastMonth')}
           >
-            Last month
+            Último mes
           </button>
           <button
             className={filtro === 'lastWeek' ? 'filter-tab active' : 'filter-tab'}
             onClick={() => setFiltro('lastWeek')}
           >
-            Last week
+            Última semana
           </button>
         </div>
       </div>

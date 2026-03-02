@@ -4,6 +4,7 @@ import RegistroUsuario from './components/RegistroUsuario.jsx';
 import Dashboard from './components/Dashboard.jsx';
 import { Provider } from 'react-redux';
 import { store } from './store/store';
+import { ToastContainer } from 'react-toastify';
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
         </Routes>
       </BrowserRouter>
+      <ToastContainer />
     </Provider>
   );
 }

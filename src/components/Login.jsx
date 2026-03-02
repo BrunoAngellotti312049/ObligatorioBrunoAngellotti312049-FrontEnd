@@ -2,66 +2,81 @@ import { Link } from 'react-router-dom';
 import Cabezal from './Cabezal.jsx';
 import MensajeError from './MensajeError.jsx';
 import '../css/Login.css';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { login } from '../api.js';
 
 export default function Login() {
-  const inputUser = useRef(null);
-  const inputPass = useRef(null);
   const navigate = useNavigate();
   const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({ username: '', password: '' });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!inputUser.current.value || !inputPass.current.value) {
-      setError('Debes completar todos los campos');
-      return;
-    }
-    login(inputUser.current.value, inputPass.current.value).then((data) => {
-      if (data.codigo === 200) {
-        localStorage.setItem('token', data.token);
-        navigate('/dashboard');
-      } else {
-        setError(data.mensaje);
-      }
-    });
+    if (loading) return;
+    setLoading(true);
+    login(formData.username, formData.password)
+      .then((data) => {
+        if (data.codigo === 200) {
+          localStorage.setItem('token', data.token);
+          navigate('/dashboard');
+        } else {
+          setError(data.mensaje);
+        }
+      })
+      .catch((err) => {
+        setError(err.message);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <>
       <div className="page">
         <div className="card">
-          <Cabezal subtitulo="Sign in to your account" />
+          <Cabezal subtitulo="Iniciá sesión en tu cuenta" />
           {error ? <MensajeError mensaje={error} /> : null}
 
           <form className="form" noValidate onSubmit={handleSubmit}>
             <div className="field">
-              <label htmlFor="username">Username</label>
+              <label htmlFor="username">Usuario</label>
               <input
-                ref={inputUser}
                 id="username"
                 type="text"
-                placeholder="Enter your username"
+                placeholder="Ingresá tu usuario"
+                value={formData.username}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, username: e.target.value }))
+                }
               />
             </div>
 
             <div className="field">
-              <label htmlFor="password">Password</label>
+              <label htmlFor="password">Contraseña</label>
               <input
-                ref={inputPass}
                 id="password"
                 type="password"
-                placeholder="Enter your password"
+                placeholder="Ingresá tu contraseña"
+                value={formData.password}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, password: e.target.value }))
+                }
               />
             </div>
 
-            <button type="submit" className="btn-primary">
-              Sign in
+            <button
+              disabled={loading || !formData.username || !formData.password}
+              type="submit"
+              className="btn-primary"
+            >
+              {loading ? 'Iniciando sesión...' : 'Iniciar sesión'}
             </button>
           </form>
           <p className="footer-link">
-            Don't have an account? <Link to="/register">Register</Link>
+            ¿No tenés cuenta? <Link to="/register">Registrate</Link>
           </p>
         </div>
       </div>

@@ -27,11 +27,11 @@ export default function ItemPelicula({ id, nombre, idCategoria, fechaEstreno }) 
         <div>
           <p className="movie-name">{nombre}</p>
           <p className="movie-meta">
-            {categoria ? categoria.nombre : 'Unknown'} &mdash; {fechaEstreno}
+            {categoria ? categoria.nombre : 'Desconocida'} &mdash; {fechaEstreno}
           </p>
         </div>
       </div>
-      <button className="btn-delete" title="Delete" onClick={handleOnClickDelete}>
+      <button className="btn-delete" title="Eliminar" onClick={handleOnClickDelete}>
         ✕
       </button>
     </li>

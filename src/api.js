@@ -87,7 +87,11 @@ export function login(usuario, password) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({ usuario, password }),
-  }).then((res) => res.json());
+  }).then((res) => {
+    if (res.status === 500)
+      throw new Error('Server error: Please try again later.');
+    return res.json().then((data) => ({ ...data, codigo: res.status }));
+  });
 }
 
 /**

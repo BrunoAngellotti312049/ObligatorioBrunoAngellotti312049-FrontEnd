@@ -23,32 +23,30 @@ export default function Dashboard() {
   const vibeEmoji = getVibeEmoji(peliculas, categorias);
 
   useEffect(() => {
-    if (!localStorage.getItem('token')) {
+    const token = localStorage.getItem('token');
+    if (!token) {
       navigate('/login');
+      return;
     }
-  }, [navigate]);
 
-  useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      obtenerPeliculas(token).then((data) => {
-        if (data.codigo === 200) {
-          dispatch(cargarMovies(data.peliculas));
+    const fetchData = async () => {
+      try {
+        const categoriasData = await obtenerCategorias(token);
+        if (categoriasData.codigo === 200) {
+          dispatch(cargarCategories(categoriasData.categorias));
         }
-      });
-    }
-  }, [dispatch]);
 
-  useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      obtenerCategorias(token).then((data) => {
-        if (data.codigo === 200) {
-          dispatch(cargarCategories(data.categorias));
+        const peliculasData = await obtenerPeliculas(token);
+        if (peliculasData.codigo === 200) {
+          dispatch(cargarMovies(peliculasData.peliculas));
         }
-      });
-    }
-  }, [dispatch]);
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      }
+    };
+
+    void fetchData();
+  }, [dispatch, navigate]);
 
   return (
     <>
@@ -58,21 +56,21 @@ export default function Dashboard() {
           <FormularioPelicula />
           <div className="reports-col">
             <TarjetaReporte
-              titulo="Favorite Category"
+              titulo="Categoría favorita"
               emoji={categoriaFavorita?.emoji}
-              etiqueta="Your most watched category"
+              etiqueta="Tu categoría más vista"
               valor={categoriaFavorita?.nombre}
             />
             <TarjetaReporte
-              titulo="Your Vibe"
+              titulo="Tu estilo"
               emoji={vibeEmoji}
-              etiqueta="Comedy vs Drama ratio"
+              etiqueta="Ratio comedia vs drama"
               valor={
                 vibeEmoji === '😄'
-                  ? 'You prefer comedies!'
+                  ? '¡Preferís las comedias!'
                   : vibeEmoji === '😢'
-                    ? 'You prefer dramas!'
-                    : 'Balanced!'
+                    ? '¡Preferís los dramas!'
+                    : '¡Equilibrado!'
               }
             />
           </div>

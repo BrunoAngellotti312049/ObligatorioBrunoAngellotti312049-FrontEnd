@@ -48,35 +48,35 @@ export default function RegistroUsuario() {
     <>
       <div className="page">
         <div className="card">
-          <Cabezal subtitulo="Create your account" />
+          <Cabezal subtitulo="Creá tu cuenta" />
           {error ? <MensajeError mensaje={error} /> : null}
 
           <form className="form" noValidate onSubmit={handleSubmit}>
             <div className="field">
-              <label htmlFor="username">Username</label>
+              <label htmlFor="username">Usuario</label>
               <input
                 ref={inputUser}
                 id="username"
                 type="text"
-                placeholder="Choose a username"
+                placeholder="Elegí un usuario"
               />
             </div>
 
             <div className="field">
-              <label htmlFor="password">Password</label>
+              <label htmlFor="password">Contraseña</label>
               <input
                 ref={inputPass}
                 id="password"
                 type="password"
-                placeholder="Choose a password"
+                placeholder="Elegí una contraseña"
               />
             </div>
 
             <div className="field">
-              <label htmlFor="country">Country of residence</label>
+              <label htmlFor="country">País de residencia</label>
               <select ref={selectCountry} id="country" defaultValue="">
                 <option value="" disabled>
-                  Select your country
+                  Seleccioná tu país
                 </option>
                 {paises.map((pais) => (
                   <option key={pais.id} value={pais.id}>
@@ -87,12 +87,12 @@ export default function RegistroUsuario() {
             </div>
 
             <button type="submit" className="btn-primary">
-              Create account
+              Crear cuenta
             </button>
           </form>
 
           <p className="footer-link">
-            Already have an account? <Link to="/login">Sign in</Link>
+            ¿Ya tenés cuenta? <Link to="/login">Iniciá sesión</Link>
           </p>
         </div>
       </div>

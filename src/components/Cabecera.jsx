@@ -14,7 +14,7 @@ export default function Cabecera() {
         <span className="app-title">CineLog</span>
       </div>
       <div className="header-user">
-        <button className="btn-logout" onClick={handleLogout}>Logout</button>
+        <button className="btn-logout" onClick={handleLogout}>Cerrar sesión</button>
       </div>
     </header>
   );
