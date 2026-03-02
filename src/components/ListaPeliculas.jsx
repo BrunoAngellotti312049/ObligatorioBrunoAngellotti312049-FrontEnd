@@ -9,7 +9,7 @@ export default function ListaPeliculas() {
   const hoy = new Date();
   const peliculasFiltradas = peliculas.filter((p) => {
     if (filtro === 'all') return true;
-    const fecha = new Date(p.fechaEstreno);
+    const fecha = new Date(p.fechaEstreno + 'T00:00:00');
     const dias = (hoy - fecha) / (1000 * 60 * 60 * 24);
     if (filtro === 'lastWeek') return dias <= 7;
     if (filtro === 'lastMonth') return dias <= 30;

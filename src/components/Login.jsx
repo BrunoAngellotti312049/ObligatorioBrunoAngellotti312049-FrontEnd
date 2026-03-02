@@ -11,7 +11,6 @@ export default function Login() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({ username: '', password: '' });
-
   const handleSubmit = (e) => {
     e.preventDefault();
     if (loading) return;
