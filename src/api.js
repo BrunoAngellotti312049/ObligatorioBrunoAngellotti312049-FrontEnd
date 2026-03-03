@@ -1,5 +1,11 @@
 const BASE_URL = 'https://movielist.develotion.com';
 
+function handleResponse(res) {
+  if (res.status >= 500)
+    throw new Error('Error del servidor. Intentá de nuevo más tarde.');
+  return res.json().then((data) => ({ ...data, codigo: res.status }));
+}
+
 //RESPUESTA LOGIN
 /**
  * @typedef {Object} LoginResponse
@@ -83,15 +89,9 @@ const BASE_URL = 'https://movielist.develotion.com';
 export function login(usuario, password) {
   return fetch(`${BASE_URL}/login`, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ usuario, password }),
-  }).then((res) => {
-    if (res.status === 500)
-      throw new Error('Server error: Please try again later.');
-    return res.json().then((data) => ({ ...data, codigo: res.status }));
-  });
+  }).then(handleResponse);
 }
 
 /**
@@ -104,11 +104,9 @@ export function login(usuario, password) {
 export function registro(usuario, password, idPais) {
   return fetch(`${BASE_URL}/usuarios`, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ usuario, password, idPais }),
-  }).then((res) => res.json());
+  }).then(handleResponse);
 }
 
 /**
@@ -117,10 +115,8 @@ export function registro(usuario, password, idPais) {
  */
 export function obtenerPaises() {
   return fetch(`${BASE_URL}/paises`, {
-    headers: {
-      'Content-Type': 'application/json',
-    },
-  }).then((res) => res.json());
+    headers: { 'Content-Type': 'application/json' },
+  }).then(handleResponse);
 }
 
 /**
@@ -130,10 +126,8 @@ export function obtenerPaises() {
  */
 export function obtenerPeliculas(token) {
   return fetch(`${BASE_URL}/peliculas`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  }).then((res) => res.json());
+    headers: { Authorization: `Bearer ${token}` },
+  }).then(handleResponse);
 }
 
 /**
@@ -143,10 +137,8 @@ export function obtenerPeliculas(token) {
  */
 export function obtenerCategorias(token) {
   return fetch(`${BASE_URL}/categorias`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  }).then((res) => res.json());
+    headers: { Authorization: `Bearer ${token}` },
+  }).then(handleResponse);
 }
 
 /**
@@ -165,7 +157,7 @@ export function agregarPelicula(token, nombre, idCategoria, fecha) {
       Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({ nombre, idCategoria, fecha }),
-  }).then((res) => res.json());
+  }).then(handleResponse);
 }
 
 /**
@@ -177,8 +169,6 @@ export function agregarPelicula(token, nombre, idCategoria, fecha) {
 export function eliminarPelicula(token, id) {
   return fetch(`${BASE_URL}/peliculas/${id}`, {
     method: 'DELETE',
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  }).then((res) => res.json());
+    headers: { Authorization: `Bearer ${token}` },
+  }).then(handleResponse);
 }

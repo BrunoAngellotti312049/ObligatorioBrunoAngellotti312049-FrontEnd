@@ -1,8 +1,8 @@
 import { useSelector, useDispatch } from 'react-redux';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { agregarPelicula } from '../api.js';
 import { agregarMovie } from '../features/movies/moviesSlice.js';
-import MensajeError from './MensajeError.jsx';
+import { toast } from 'react-toastify';
 
 export default function FormularioPelicula() {
   const categorias = useSelector((state) => state.categories.categories);
@@ -10,8 +10,6 @@ export default function FormularioPelicula() {
   const inputName = useRef(null);
   const inputReleaseDate = useRef(null);
   const selectCategory = useRef(null);
-  const [error, setError] = useState(null);
-
   const hoy = new Date().toISOString().split('T')[0];
 
   const handleSubmit = (e) => {
@@ -21,7 +19,7 @@ export default function FormularioPelicula() {
       !inputReleaseDate.current.value ||
       !selectCategory.current.value
     ) {
-      setError('Debes completar todos los campos');
+      toast.error('Debes completar todos los campos');
       return;
     }
     const token = localStorage.getItem('token');
@@ -39,12 +37,13 @@ export default function FormularioPelicula() {
             idCategoria: Number(selectCategory.current.value),
             fechaEstreno: inputReleaseDate.current.value,
           }));
-          setError(null);
           inputName.current.value = '';
           inputReleaseDate.current.value = '';
           selectCategory.current.value = '';
+        } else {
+          toast.error(data.mensaje || 'No se pudo agregar la película.');
         }
-      });
+      }).catch((err) => toast.error(err.message));
     }
   };
 
@@ -52,7 +51,6 @@ export default function FormularioPelicula() {
     <section className="card section-add">
       <h2 className="section-title">Agregar película</h2>
       <form className="form" noValidate onSubmit={handleSubmit}>
-        {error ? <MensajeError mensaje={error} /> : null}
         <div className="field">
           <label htmlFor="category">Categoría</label>
           <select ref={selectCategory} id="category" defaultValue="">

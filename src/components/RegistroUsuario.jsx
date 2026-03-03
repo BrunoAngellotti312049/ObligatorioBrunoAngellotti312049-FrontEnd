@@ -1,17 +1,17 @@
 import { Link } from 'react-router-dom';
 import Cabezal from './Cabezal.jsx';
-import MensajeError from './MensajeError.jsx';
 import '../css/RegistroUsuario.css';
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { obtenerPaises, registro } from '../api.js';
+import { toast } from 'react-toastify';
 
 export default function RegistroUsuario() {
   const inputUser = useRef(null);
   const inputPass = useRef(null);
   const selectCountry = useRef(null);
   const navigate = useNavigate();
-  const [error, setError] = useState(null);
   const [paises, setPaises] = useState([]);
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export default function RegistroUsuario() {
       !inputPass.current.value ||
       !selectCountry.current.value
     ) {
-      setError('Debes completar todos los campos');
+      toast.error('Debes completar todos los campos');
       return;
     }
     registro(
@@ -39,9 +39,9 @@ export default function RegistroUsuario() {
         localStorage.setItem('token', data.token);
         navigate('/dashboard');
       } else {
-        setError(data.mensaje);
+        toast.error(data.mensaje);
       }
-    });
+    }).catch((err) => toast.error(err.message));
   };
 
   return (
@@ -49,8 +49,6 @@ export default function RegistroUsuario() {
       <div className="page">
         <div className="card">
           <Cabezal subtitulo="Creá tu cuenta" />
-          {error ? <MensajeError mensaje={error} /> : null}
-
           <form className="form" noValidate onSubmit={handleSubmit}>
             <div className="field">
               <label htmlFor="username">Usuario</label>

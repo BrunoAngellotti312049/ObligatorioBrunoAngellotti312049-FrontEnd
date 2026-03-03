@@ -6,6 +6,7 @@ import ListaPeliculas from './ListaPeliculas.jsx';
 import GraficoBarras from './GraficoBarras.jsx';
 import GraficoDonut from './GraficoDonut.jsx';
 import { useEffect } from 'react';
+import { toast } from 'react-toastify';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { obtenerPeliculas, obtenerCategorias } from '../api.js';
@@ -41,7 +42,7 @@ export default function Dashboard() {
           dispatch(cargarMovies(peliculasData.peliculas));
         }
       } catch (error) {
-        console.error('Error fetching data:', error);
+        toast.error(error.message);
       }
     };
 

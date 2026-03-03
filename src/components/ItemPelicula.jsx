@@ -1,6 +1,7 @@
 import { useSelector, useDispatch } from 'react-redux';
 import { eliminarPelicula } from '../api.js';
 import { eliminarMovie } from '../features/movies/moviesSlice.js';
+import { toast } from 'react-toastify';
 
 export default function ItemPelicula({ id, nombre, idCategoria, fechaEstreno }) {
   const categorias = useSelector((state) => state.categories.categories);
@@ -10,11 +11,13 @@ export default function ItemPelicula({ id, nombre, idCategoria, fechaEstreno }) 
   const handleOnClickDelete = () => {
     const token = localStorage.getItem('token');
     if (token) {
-      eliminarPelicula(token, id).then((data) => {
-        if (data.codigo === 200) {
-          dispatch(eliminarMovie(id));
-        }
-      });
+      eliminarPelicula(token, id)
+        .then((data) => {
+          if (data.codigo === 200) {
+            dispatch(eliminarMovie(id));
+          }
+        })
+        .catch((err) => toast.error(err.message));
     }
   };
 

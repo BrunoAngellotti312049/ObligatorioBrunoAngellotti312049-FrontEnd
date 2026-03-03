@@ -1,14 +1,13 @@
 import { Link } from 'react-router-dom';
 import Cabezal from './Cabezal.jsx';
-import MensajeError from './MensajeError.jsx';
 import '../css/Login.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { login } from '../api.js';
+import { toast } from 'react-toastify';
 
 export default function Login() {
   const navigate = useNavigate();
-  const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({ username: '', password: '' });
   const handleSubmit = (e) => {
@@ -21,11 +20,11 @@ export default function Login() {
           localStorage.setItem('token', data.token);
           navigate('/dashboard');
         } else {
-          setError(data.mensaje);
+          toast.error(data.mensaje);
         }
       })
       .catch((err) => {
-        setError(err.message);
+        toast.error(err.message);
       })
       .finally(() => {
         setLoading(false);
@@ -37,8 +36,6 @@ export default function Login() {
       <div className="page">
         <div className="card">
           <Cabezal subtitulo="Iniciá sesión en tu cuenta" />
-          {error ? <MensajeError mensaje={error} /> : null}
-
           <form className="form" noValidate onSubmit={handleSubmit}>
             <div className="field">
               <label htmlFor="username">Usuario</label>
